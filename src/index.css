@@ -1,8 +1,13 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
 
 @theme {
   --font-sans: 'Outfit', sans-serif;
+  --color-theme-bg: #020617;
+  --color-theme-surface: #1e293b;
+  --color-theme-accent: #3b82f6;
+  --color-theme-text-main: #f8fafc;
+  --color-theme-text-muted: #94a3b8;
 }
 
 /* Custom range slider styling */
@@ -16,8 +21,8 @@ input[type=range]::-webkit-slider-runnable-track {
 }
 
 input[type=range]::-webkit-slider-thumb {
-  @apply appearance-none w-4 h-4 bg-purple-500 rounded-full cursor-pointer -mt-1 border-2 border-white transition-transform duration-100 hover:scale-125;
-  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+  @apply appearance-none w-4 h-4 bg-theme-text-main rounded-full cursor-pointer -mt-1 border-2 border-theme-bg transition-transform duration-100 hover:scale-125;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
 }
 
 /* Firefox */
@@ -26,6 +31,22 @@ input[type=range]::-moz-range-track {
 }
 
 input[type=range]::-moz-range-thumb {
-  @apply w-4 h-4 bg-purple-500 border-none rounded-full cursor-pointer border-2 border-white transition-transform duration-100 hover:scale-125;
-  box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+  @apply w-4 h-4 bg-theme-text-main border-none rounded-full cursor-pointer border-2 border-theme-bg transition-transform duration-100 hover:scale-125;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(500px);
+    opacity: 0.0;
+  }
 }
